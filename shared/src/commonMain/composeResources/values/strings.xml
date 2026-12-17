@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Darts</string>
+    <string name="app_title">Darts Game - 501</string>
+    <string name="undo_round_desc">Undo last round</string>
+    <string name="confirm_round_desc">Confirm round</string>
+    <string name="undo_throw_desc">Undo throw</string>
+    <string name="recommended_prefix">Recommended: %1$s</string>
+    <string name="current_player_label">Current player: %1$s</string>
+    <string name="throws_label">Throws: %1$s</string>
+    <string name="setup_title">Darts Game Setup</string>
+    <string name="player_name_label">Player name</string>
+    <string name="add_button">Add</string>
+    <string name="player_order_label">Player order:</string>
+    <string name="move_up_desc">Move up</string>
+    <string name="move_down_desc">Move down</string>
+    <string name="delete_desc">Delete</string>
+    <string name="winning_legs_label">Legs to win: %1$d</string>
+    <string name="start_game_button">Start Game</string>
+    <string name="dart_board_desc">Darts board</string>
+    <string name="saved_players_label">Saved players</string>
+    <string name="refresh_desc">Refresh</string>
+    <string name="server_not_configured">No server configured. Add players by name.</string>
+    <string name="players_load_error">Could not load saved players.</string>
+    <string name="retry_button">Retry</string>
+    <string name="no_saved_players">There are no saved players yet.</string>
+    <string name="stats_button">Statistics</string>
+    <string name="stats_title">Player statistics</string>
+    <string name="back_desc">Back</string>
+    <string name="stats_not_configured">No server configured, so there are no saved statistics.</string>
+    <string name="stat_average">Average</string>
+    <string name="stat_first24">First 24</string>
+    <string name="stat_legs">Legs</string>
+    <string name="sort_name">Name</string>
+    <string name="leg_average_label">Avg: %1$s</string>
+</resources>
