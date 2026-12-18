@@ -32,4 +32,7 @@
     <string name="stat_legs">Legs</string>
     <string name="sort_name">Name</string>
     <string name="leg_average_label">Avg: %1$s</string>
+    <string name="match_over_title">Match over</string>
+    <string name="winner_message">%1$s won the match!</string>
+    <string name="back_to_menu">Back to menu</string>
 </resources>

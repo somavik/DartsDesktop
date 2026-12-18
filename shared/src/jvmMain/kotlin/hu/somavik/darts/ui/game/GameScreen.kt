@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -22,9 +23,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -35,13 +36,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import darts.shared.generated.resources.Res
 import darts.shared.generated.resources.app_title
+import darts.shared.generated.resources.back_to_menu
 import darts.shared.generated.resources.confirm_round_desc
 import darts.shared.generated.resources.current_player_label
 import darts.shared.generated.resources.leg_average_label
+import darts.shared.generated.resources.match_over_title
 import darts.shared.generated.resources.recommended_prefix
 import darts.shared.generated.resources.throws_label
 import darts.shared.generated.resources.undo_round_desc
 import darts.shared.generated.resources.undo_throw_desc
+import darts.shared.generated.resources.winner_message
 import hu.somavik.darts.data.CheckoutLoader
 import hu.somavik.darts.data.model.GameSetupState
 import hu.somavik.darts.ui.setup.SetupViewModel
@@ -83,12 +87,18 @@ fun GameScreen(
 
     val currentRoundThrows by gameViewModel.currentRoundThrows.collectAsState()
 
-    //  Ha az isMatchOver igaz lesz, meghívjuk az onGameEnd-et
-    LaunchedEffect(isMatchOver) {
-        if (isMatchOver) {
-            // Valamilyen játékvége ablak todo
-            onGameEnd()
-        }
+    // Meccs vége: a győztes kiírása, a gombbal vissza a beállító képernyőre
+    if (isMatchOver) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(stringResource(Res.string.match_over_title)) },
+            text = { Text(stringResource(Res.string.winner_message, winnerName.orEmpty())) },
+            confirmButton = {
+                TextButton(onClick = onGameEnd) {
+                    Text(stringResource(Res.string.back_to_menu))
+                }
+            }
+        )
     }
 
     Scaffold(

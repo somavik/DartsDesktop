@@ -32,4 +32,7 @@
     <string name="stat_legs">Legek</string>
     <string name="sort_name">Név</string>
     <string name="leg_average_label">Átlag: %1$s</string>
+    <string name="match_over_title">Vége a meccsnek</string>
+    <string name="winner_message">%1$s nyerte a meccset!</string>
+    <string name="back_to_menu">Vissza a menübe</string>
 </resources>
