@@ -41,7 +41,7 @@ class GameViewModel(
     // A történet, amiben tároljuk az elmentett köröket
     private val _history = mutableListOf<GameStateSnapshot>()
 
-    // A játékosok listája a memóriában (itt a hardkódolt 2 játékos)
+    // A játékosok listája a memóriában (először hardkódolt 2 játékos)
     private val _players = MutableStateFlow(
         setupPlayers.map { profile ->
             // A szerveres profilok id-ja megmarad (a statisztikák mentéséhez kell), a helyi játékosoké null

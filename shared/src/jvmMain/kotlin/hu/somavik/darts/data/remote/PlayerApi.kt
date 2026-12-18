@@ -19,7 +19,7 @@ import java.io.Closeable
 
 /**
  * A webes darts alkalmazás REST API-jának kliense.
- * Nem használ Android-specifikus osztályokat, így később a desktop változatba is átvihető.
+ *
  */
 class PlayerApi(baseUrl: String) : Closeable { // a klienst le kell zárni, ha már nem kell. Ez a ViewModelben történik meg.
 
@@ -43,7 +43,7 @@ class PlayerApi(baseUrl: String) : Closeable { // a klienst le kell zárni, ha m
     /** POST /api/player-stats/leg – egy befejezett leg statisztikáinak mentése. */
     suspend fun postLegStats(stats: List<PlayerLegStats>) {
         client.post("$baseUrl/api/player-stats/leg") {
-            // A contentType(...) kötelező. Enélkül a Ktor nem tudja, hogy JSON-ná kell alakítania a setBody tartalmát.
+            // contentType(...). Enélkül a Ktor nem tudja, hogy JSON-ná kell alakítania a setBody tartalmát.
             contentType(ContentType.Application.Json)
             setBody(LegStatsRequest(stats))
         }

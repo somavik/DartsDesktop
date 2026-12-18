@@ -41,7 +41,7 @@ data class Player(
         )
     }
 
-    /** Új leg kezdése; a leg nyertese kap egy nyert leget. */
+    /** Új leg kezdése, a leg nyertese kap egy nyert leget. */
     fun startNewLeg(wonLastLeg: Boolean): Player = copy(
         score = START_SCORE,
         dartsThrownInLeg = 0,
@@ -50,7 +50,7 @@ data class Player(
     )
 
     /**
-     * A szervernek küldendő statisztika; helyi (id nélküli) vagy nem dobott játékosnál null.
+     * A szervernek küldendő statisztika, helyi (id nélküli) vagy nem dobott játékosnál null.
      * A toLegStats() láncában a takeIf null-t ad, ha a játékos nem dobott. Ha az id vagy a takeIf eredménye null, a ?.let nem fut le.
      */
     fun toLegStats(): PlayerLegStats? =
